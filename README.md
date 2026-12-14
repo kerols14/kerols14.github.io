@@ -10,6 +10,7 @@ Plain HTML and CSS. No build tools, no frameworks: open `index.html` in a browse
 | `projects.html` | The list of all your projects |
 | `about.html` | About me page |
 | `contact.html` | Contact page |
+| `Kerols_Boutrous_Resume.pdf` | Your resume, linked from About and Contact |
 | `menu.js` | Makes the Projects dropdown open on tap for phones |
 | `projects/*.html` | One page per project |
 | `style.css` | All the colors and fonts. Change a color at the top and every page updates |

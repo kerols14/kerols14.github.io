@@ -147,3 +147,10 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
   .big-nav { position: relative; gap: 12px 24px; }
   .big-nav .dropdown { position: static; }
 }
+
+/* ---------- contact page ---------- */
+.contact-list { display: grid; gap: 4px; margin-top: 16px; }
+.contact-list p { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 12px; margin: 0; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 18px; }
+.contact-list b { color: var(--muted); font-weight: 700; }
+.contact-list a { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .contact-list p { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
