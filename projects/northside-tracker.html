@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northside Beans Inventory and Order Tracker | Kerols Boutrous</title>
+  <meta name="claude:search" content="A project page from an IT portfolio website: Northside Beans Inventory and Order Tracker. It describes the project, the tools used and the skills it shows, with space for the author's own explanation. Dark navy design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Kerols Boutrous</a>
+      <nav>
+        <div class="dropdown">
+          <a class="drop-btn" href="../projects.html" aria-haspopup="true" aria-expanded="false">Projects <span aria-hidden="true">&#9662;</span></a>
+          <ul class="drop-menu">
+            <li><a href="../projects.html">All projects</a></li>
+            <li><a href="../projects/nyc-flight-delays.html">NYC Flight Delay Analysis</a></li>
+            <li><a href="../projects/northside-tracker.html">Northside Beans Inventory and Order Tracker</a></li>
+            <li><a href="../projects/help-desk-tickets.html">Help Desk Ticket System</a></li>
+            <li><a href="../projects/home-network.html">Home Network Setup and Documentation</a></li>
+            <li><a href="../projects/powershell-user-accounts.html">PowerShell User Account Automation</a></li>
+            <li><a href="../projects/active-directory-lab.html">Active Directory Home Lab</a></li>
+          </ul>
+        </div>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="wrap">
+      <a class="back" href="../projects.html">&larr; All projects</a>
+      <h1>Northside Beans Inventory and Order Tracker</h1>
+      <p class="lead">A small business web app for a made-up coffee shop: orders, stock levels, deliveries and reorder alerts.</p>
+      <div class="tags"><span class="status done">Finished</span><span class="tag">C#</span><span class="tag">ASP.NET Core Razor Pages</span><span class="tag">SQL</span><span class="tag">SQLite</span><span class="tag">Dapper</span></div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <h2>What it is</h2>
+    <p>Northside Beans is a made-up coffee shop. I built the web app its staff would use: take pickup orders for customers, record deliveries and shelf counts, and see which products need reordering. Every stock change is logged with who made it, when and why, and an order can't be saved for more units than are in stock.</p>
+    <div class="facts">
+      <div class="fact"><b>6</b><span>database tables</span></div>
+      <div class="fact"><b>4</b><span>screens: dashboard, orders, products, customers</span></div>
+      <div class="fact"><b>110</b><span>sample orders</span></div>
+      <div class="fact"><b>1</b><span>transaction per order, so a failure leaves nothing half saved</span></div>
+    </div>
+    <h2>What it does</h2>
+    <ul>
+      <li><b>Dashboard:</b> orders waiting for pickup, products at or below their reorder level, and sales for the last 30 days.</li>
+      <li><b>Orders:</b> create an order, move it from Open to Ready to Picked up, and view its items.</li>
+      <li><b>Products:</b> add or retire products, record deliveries and recounts, and see each product's stock history.</li>
+      <li><b>Customers:</b> add and list customers.</li>
+    </ul>
+
+    <h2>In my own words</h2>
+    <!-- EDIT: this is a draft. Change anything that doesn't sound like you, then remove the word "draft" from the class -->
+    <div class="mine draft">
+      <h3>Why I built it</h3>
+      <p>Most Information Systems jobs involve the systems a business runs on every day: orders, stock, customers. I wanted to build one of those myself, so I could explain how a database and a web app work together and how business rules turn into code.</p>
+      <h3>How I built it</h3>
+      <p>I started with the database: six tables with keys and CHECK rules so bad data can't get in. Then I built the web app in C# with ASP.NET Core Razor Pages, one page per screen. I wrote the SQL by hand in each page instead of hiding it behind a framework, so I can read and explain every query. I loaded made-up sample data with 110 orders so the dashboard has something to show.</p>
+      <h3>The hardest part</h3>
+      <p>Saving an order safely. One order changes several tables at once: the order, its items, the product stock and the stock log. If something fails halfway, the data would be wrong. I put all of those steps in one database transaction, so either everything is saved or nothing is. I also had to check stock first, so an order can't be saved for more units than are on the shelf.</p>
+      <h3>What I learned</h3>
+      <p>I learned how a real business rule, like "retire products instead of deleting them," becomes a decision in the database design. I learned what a transaction is and why it matters, and why an audit trail (who changed the stock, when and why) is useful to a business owner.</p>
+    </div>
+
+    <h2>Skills it shows</h2>
+    <ul>
+      <li>Database design with keys and CHECK rules</li>
+      <li>Hand-written SQL inside a C# web app</li>
+      <li>Business rules: stock can't go below zero, products are retired instead of deleted</li>
+      <li>Transactions and an audit trail</li>
+      <li>Building screens a non-technical user can work with</li>
+    </ul>
+
+    <h2>Links</h2>
+    <p>Code on GitHub: <a href="https://github.com/kerols14/northside-tracker">github.com/kerols14/northside-tracker</a></p>
+
+    <p><a class="back" href="../projects.html">&larr; Back to all projects</a></p>
+  </main>
+  <footer>
+    <div class="wrap">Kerols Boutrous · Information Systems graduate</div>
+  </footer>
+  <script src="../menu.js"></script>
+</body>
+</html>

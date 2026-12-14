@@ -6,7 +6,8 @@ Plain HTML and CSS. No build tools, no frameworks: open `index.html` in a browse
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Home page: your name and the list of project titles |
+| `index.html` | Home page: your name and the Projects, About and Contact menu |
+| `projects.html` | The list of all your projects |
 | `about.html` | About me page |
 | `contact.html` | Contact page |
 | `menu.js` | Makes the Projects dropdown open on tap for phones |
@@ -26,7 +27,7 @@ Plain HTML and CSS. No build tools, no frameworks: open `index.html` in a browse
 
 1. Copy one of the files in `projects/` (for example `home-network.html`) and rename it.
 2. Change the title, description and plan inside it.
-3. In `index.html`, copy one `<li class="project">...</li>` block, paste it below the others, and change its link (`href`), title and summary.
+3. In `projects.html`, copy one `<li class="project">...</li>` block, paste it below the others, and change its link (`href`), title and summary.
 4. Add the project to the Projects dropdown: in every page, find `<ul class="drop-menu"` and add a line like the others (`<li><a href="...">Title</a></li>`). Pages inside `projects/` start the link with `../`.
 5. When a planned project is finished, change `<span class="status planned">Coming soon</span>` to `<span class="status done">Finished</span>` on both pages.
 

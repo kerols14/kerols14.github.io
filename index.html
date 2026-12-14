@@ -4,105 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kerols Boutrous | IT portfolio</title>
-  <meta name="claude:search" content="A personal portfolio website for an Information Systems graduate. The home page lists IT projects as clickable titles, each opening its own page with a description, results and a space for the author's own explanation. Dark navy design with a colored stripe; also called a resume site or project showcase.">
+  <meta name="claude:search" content="The home page of a personal IT portfolio website: a full-screen dark navy page with the owner's name and three menu items, Projects (with a dropdown of every project), About and Contact. Also called a landing page or resume site.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <header class="top">
-    <div class="wrap">
-      <a class="brand" href="index.html">Kerols Boutrous</a>
-      <nav>
-        <div class="dropdown">
-          <button type="button" class="drop-btn" aria-expanded="false" aria-controls="project-menu">Projects <span aria-hidden="true">&#9662;</span></button>
-          <ul class="drop-menu" id="project-menu">
-            <li><a href="index.html#projects">All projects</a></li>
-            <li><a href="projects/nyc-flight-delays.html">NYC Flight Delay Analysis</a></li>
-            <li><a href="projects/northside-tracker.html">Northside Beans Inventory and Order Tracker</a></li>
-            <li><a href="projects/help-desk-tickets.html">Help Desk Ticket System</a></li>
-            <li><a href="projects/home-network.html">Home Network Setup and Documentation</a></li>
-            <li><a href="projects/powershell-user-accounts.html">PowerShell User Account Automation</a></li>
-            <li><a href="projects/active-directory-lab.html">Active Directory Home Lab</a></li>
-          </ul>
-        </div>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </div>
-  </header>
-
-  <section class="hero">
-    <div class="wrap">
-      <h1>Kerols Boutrous</h1>
-      <!-- EDIT: change this sentence to describe yourself -->
-      <p>Information Systems graduate. I build practical IT projects with databases, data analysis, networks and automation.</p>
-      <div class="tags"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">C#</span><span class="tag">PowerShell</span><span class="tag">Networking</span><span class="tag">Windows Server</span></div>
-    </div>
-  </section>
-
-  <main class="wrap">
-    <section id="projects">
-      <h2>Projects</h2>
-      <p>Click a project to read what it is, how I built it and what I learned.</p>
-      <ul class="projects">
-        <li class="project">
-          <a href="projects/nyc-flight-delays.html">
-            <span class="title">NYC Flight Delay Analysis</span>
-            <span class="summary">Loaded 336,776 real flights into a database and used SQL to find where and why New York flights run late.</span>
-            <span class="tags"><span class="status done">Finished</span><span class="tag">SQL</span><span class="tag">SQLite</span><span class="tag">Python</span><span class="tag">pandas</span></span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-          </a>
-        </li>
-        <li class="project">
-          <a href="projects/northside-tracker.html">
-            <span class="title">Northside Beans Inventory and Order Tracker</span>
-            <span class="summary">A small business web app for a made-up coffee shop: orders, stock levels, deliveries and reorder alerts.</span>
-            <span class="tags"><span class="status done">Finished</span><span class="tag">C#</span><span class="tag">ASP.NET Core Razor Pages</span><span class="tag">SQL</span><span class="tag">SQLite</span></span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-          </a>
-        </li>
-        <li class="project">
-          <a href="projects/help-desk-tickets.html">
-            <span class="title">Help Desk Ticket System</span>
-            <span class="summary">A help desk web app for a made-up dental office: submit, assign and resolve IT tickets, track deadlines and report on response times.</span>
-            <span class="tags"><span class="status done">Finished</span><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQL</span><span class="tag">SQLite</span></span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-          </a>
-        </li>
-        <li class="project">
-          <a href="projects/home-network.html">
-            <span class="title">Home Network Setup and Documentation</span>
-            <span class="summary">Map, secure and document a real home network the way an IT team would document an office.</span>
-            <span class="tags"><span class="status planned">Coming soon</span><span class="tag">Networking</span><span class="tag">Wi-Fi security</span><span class="tag">IP addressing</span><span class="tag">Documentation</span></span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-          </a>
-        </li>
-        <li class="project">
-          <a href="projects/powershell-user-accounts.html">
-            <span class="title">PowerShell User Account Automation</span>
-            <span class="summary">A script that creates, updates and disables user accounts from a spreadsheet, so onboarding takes seconds instead of clicks.</span>
-            <span class="tags"><span class="status planned">Coming soon</span><span class="tag">PowerShell</span><span class="tag">Windows</span><span class="tag">CSV</span><span class="tag">Scripting</span></span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-          </a>
-        </li>
-        <li class="project">
-          <a href="projects/active-directory-lab.html">
-            <span class="title">Active Directory Home Lab</span>
-            <span class="summary">A practice company network on my own computer: a Windows Server domain with users, groups and security policies.</span>
-            <span class="tags"><span class="status planned">Coming soon</span><span class="tag">Windows Server</span><span class="tag">Active Directory</span><span class="tag">Group Policy</span><span class="tag">VirtualBox</span></span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-          </a>
-        </li>
-      </ul>
-    </section>
-
-    <p class="more"><a href="about.html">More about me</a> · <a href="contact.html">Get in touch</a></p>
+<body class="home">
+  <main class="landing">
+    <h1>Kerols Boutrous</h1>
+    <!-- EDIT: change this line to describe yourself -->
+    <p>Information Systems graduate</p>
+    <nav class="big-nav">
+      <div class="dropdown">
+        <a class="drop-btn" href="projects.html" aria-haspopup="true" aria-expanded="false">Projects <span aria-hidden="true">&#9662;</span></a>
+        <ul class="drop-menu">
+          <li><a href="projects.html">All projects</a></li>
+          <li><a href="projects/nyc-flight-delays.html">NYC Flight Delay Analysis</a></li>
+          <li><a href="projects/northside-tracker.html">Northside Beans Inventory and Order Tracker</a></li>
+          <li><a href="projects/help-desk-tickets.html">Help Desk Ticket System</a></li>
+          <li><a href="projects/home-network.html">Home Network Setup and Documentation</a></li>
+          <li><a href="projects/powershell-user-accounts.html">PowerShell User Account Automation</a></li>
+          <li><a href="projects/active-directory-lab.html">Active Directory Home Lab</a></li>
+        </ul>
+      </div>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
   </main>
-  <footer>
-    <div class="wrap">Kerols Boutrous · Information Systems graduate</div>
-  </footer>
   <script src="menu.js"></script>
 </body>
 </html>

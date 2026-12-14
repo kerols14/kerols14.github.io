@@ -122,7 +122,28 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
 .drop-menu li:first-child a { color: var(--teal); font-weight: 700; }
 @media (min-width: 601px) { .drop-menu { left: auto; right: 0; } }
 /* Opens on hover with a mouse, and on click or tap (menu.js adds the class "open") */
-@media (hover: hover) { .dropdown:hover .drop-menu { display: block; } }
+@media (hover: hover) { .dropdown:hover .drop-menu, .dropdown:focus-within .drop-menu { display: block; } }
 .dropdown.open .drop-menu { display: block; }
 .top nav a[aria-current="page"] { color: var(--ink); }
 .more { margin-top: 32px; }
+
+/* ---------- home page: name and three menu items ---------- */
+.drop-btn { display: inline-block; text-decoration: none; }
+.landing {
+  min-height: 100vh; min-height: 100svh; padding: 40px 20px 80px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  background: linear-gradient(90deg, var(--blue) 0 25%, var(--teal) 25% 50%, var(--yellow) 50% 75%, var(--red) 75%) bottom / 100% 8px no-repeat;
+}
+.landing h1 { font-size: clamp(44px, 9vw, 96px); margin: 0; }
+.landing > p { font-size: clamp(18px, 2.4vw, 24px); color: var(--muted); margin: 12px 0 40px; }
+.big-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px; }
+.big-nav > a, .big-nav .drop-btn {
+  font: 700 clamp(22px, 3vw, 30px) "Red Hat Display", sans-serif; color: var(--ink);
+  text-decoration: none; padding: 10px 4px; border-bottom: 3px solid transparent;
+}
+.big-nav > a:hover, .big-nav .drop-btn:hover, .big-nav .dropdown.open .drop-btn { border-bottom-color: var(--teal); color: var(--ink); }
+.big-nav .drop-menu { left: 50%; right: auto; transform: translateX(-50%); text-align: left; }
+@media (max-width: 600px) {
+  .big-nav { position: relative; gap: 12px 24px; }
+  .big-nav .dropdown { position: static; }
+}

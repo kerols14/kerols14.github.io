@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Active Directory Home Lab | Kerols Boutrous</title>
+  <meta name="claude:search" content="A project page from an IT portfolio website: Active Directory Home Lab. It describes the project, the tools used and the skills it shows, with space for the author's own explanation. Dark navy design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Kerols Boutrous</a>
+      <nav>
+        <div class="dropdown">
+          <a class="drop-btn" href="../projects.html" aria-haspopup="true" aria-expanded="false">Projects <span aria-hidden="true">&#9662;</span></a>
+          <ul class="drop-menu">
+            <li><a href="../projects.html">All projects</a></li>
+            <li><a href="../projects/nyc-flight-delays.html">NYC Flight Delay Analysis</a></li>
+            <li><a href="../projects/northside-tracker.html">Northside Beans Inventory and Order Tracker</a></li>
+            <li><a href="../projects/help-desk-tickets.html">Help Desk Ticket System</a></li>
+            <li><a href="../projects/home-network.html">Home Network Setup and Documentation</a></li>
+            <li><a href="../projects/powershell-user-accounts.html">PowerShell User Account Automation</a></li>
+            <li><a href="../projects/active-directory-lab.html">Active Directory Home Lab</a></li>
+          </ul>
+        </div>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="wrap">
+      <a class="back" href="../projects.html">&larr; All projects</a>
+      <h1>Active Directory Home Lab</h1>
+      <p class="lead">A practice company network on my own computer: a Windows Server domain with users, groups and security policies.</p>
+      <div class="tags"><span class="status planned">Coming soon</span><span class="tag">Windows Server</span><span class="tag">Active Directory</span><span class="tag">Group Policy</span><span class="tag">VirtualBox</span><span class="tag">DNS</span></div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <h2>What it is</h2>
+    <p>Most companies manage their users and computers with Active Directory. I'll build a practice version on my own computer using free virtual machines: one Windows Server as the domain controller and one Windows client that joins the domain. Then I'll set up departments, users, groups and Group Policy the way a real company would.</p>
+    <h2>The plan</h2>
+    <ol class="steps">
+      <li>Install VirtualBox and download the free Windows Server and Windows evaluation copies.</li>
+      <li>Set up Windows Server and promote it to a domain controller.</li>
+      <li>Join a Windows client virtual machine to the domain.</li>
+      <li>Create organizational units for departments, plus users and security groups.</li>
+      <li>Apply Group Policy: password rules, a desktop wallpaper, a mapped shared drive.</li>
+      <li>Practice common help desk tasks: reset a password, unlock an account, move a user to another department.</li>
+      <li>Document each step with screenshots.</li>
+    </ol>
+
+    <h2>In my own words</h2>
+    <!-- EDIT: this is a draft. Change anything that doesn't sound like you, then remove the word "draft" from the class -->
+    <div class="mine draft">
+      <h3>Why I'm doing this project</h3>
+      <p>Most companies manage their users and computers with Active Directory, and many IT support and system administrator job posts ask for it. A home lab lets me practice the real tasks without needing access to a company network.</p>
+      <h3>What I hope to learn</h3>
+      <p>How a Windows domain is set up, how users, groups and organizational units are organized, how Group Policy controls computers, and how to do everyday help desk tasks like resetting a password or unlocking an account.</p>
+      <h3>Progress notes</h3>
+      <p>I'll add notes and screenshots here as I finish each step of the plan.</p>
+    </div>
+
+    <h2>Skills it shows</h2>
+    <ul>
+      <li>Active Directory users, groups and organizational units</li>
+      <li>Group Policy</li>
+      <li>DNS basics in a Windows domain</li>
+      <li>Virtual machines</li>
+      <li>Common help desk admin tasks</li>
+    </ul>
+
+    <h2>Links</h2>
+    <!-- EDIT: add the link to this project's code on GitHub -->
+    <div class="mine todo">
+      <p>Code on GitHub: add the link once the project is built</p>
+    </div>
+
+    <p><a class="back" href="../projects.html">&larr; Back to all projects</a></p>
+  </main>
+  <footer>
+    <div class="wrap">Kerols Boutrous · Information Systems graduate</div>
+  </footer>
+  <script src="../menu.js"></script>
+</body>
+</html>
