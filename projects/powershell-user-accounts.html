@@ -37,49 +37,59 @@
     <div class="wrap">
       <a class="back" href="../projects.html">&larr; All projects</a>
       <h1>PowerShell User Account Automation</h1>
-      <p class="lead">A script that creates, updates and disables user accounts from a spreadsheet, so onboarding takes seconds instead of clicks.</p>
-      <div class="tags"><span class="status planned">Coming soon</span><span class="tag">PowerShell</span><span class="tag">Windows</span><span class="tag">CSV</span><span class="tag">Scripting</span></div>
+      <p class="lead">PowerShell scripts that create, disable and reset user accounts from the spreadsheets HR sends, with logs, reports and a safe practice mode.</p>
+      <div class="tags"><span class="status done">Finished</span><span class="tag">PowerShell</span><span class="tag">Active Directory</span><span class="tag">Pester</span><span class="tag">CSV</span><span class="tag">Scripting</span></div>
     </div>
   </section>
 
   <main class="wrap">
     <h2>What it is</h2>
-    <p>When a company hires ten people, someone has to create ten accounts. I'll write a PowerShell script that reads a CSV file of new hires and creates their accounts with the right settings, and a second script that disables accounts for people who leave. Every action is written to a log file so there's a record of who changed what.</p>
-    <h2>The plan</h2>
-    <ol class="steps">
-      <li>Learn the PowerShell basics: variables, loops, reading a CSV file.</li>
-      <li>Write a script that creates local Windows user accounts from a CSV of new hires.</li>
-      <li>Generate a temporary password and force a change at first sign-in.</li>
-      <li>Add checks: skip a user who already exists and report bad rows instead of crashing.</li>
-      <li>Write a log file of every account created or skipped.</li>
-      <li>Write a second script that disables accounts for people who leave.</li>
-      <li>Later, point the same scripts at the Active Directory lab.</li>
-    </ol>
+    <p>When a company hires five people, someone has to create five accounts, and when someone leaves, their access has to be shut off the same day. I wrote PowerShell scripts that do this from the CSV files HR sends, for the same made-up dental office as my help desk project, Riverbend Dental Group. They work against a real Active Directory domain, or against a practice "mock" directory so anyone can run them without a server.</p>
+    <figure>
+      <img src="../images/powershell-onboarding-report.png" alt="Onboarding report listing each new hire, their new username and whether the account was created, skipped or had an error">
+      <figcaption>The report from an onboarding run: six accounts created, two bad rows reported, two duplicates skipped.</figcaption>
+    </figure>
+    <div class="facts">
+      <div class="fact"><b>4</b><span>scripts: onboarding, offboarding, password resets, account audit</span></div>
+      <div class="fact"><b>5</b><span>departments, each with its own security groups</span></div>
+      <div class="fact"><b>31</b><span>automated tests (Pester)</span></div>
+      <div class="fact"><b>0</b><span>passwords written to any log</span></div>
+    </div>
+
+    <h2>What it does</h2>
+    <ul>
+      <li><b>Onboarding:</b> makes a username (first initial + last name, with a number added if it's taken), creates the account with a temporary password that must be changed at first sign-in, and adds the groups for the person's department.</li>
+      <li><b>Offboarding:</b> on the person's last day, disables the account, scrambles the password, removes every group and moves it to a Disabled Users folder. It's kept for 30 days, not deleted, and the report lists the removed groups so access can be put back if HR made a mistake.</li>
+      <li><b>Password resets:</b> sets a new temporary password and unlocks the account. Disabled accounts are never reset.</li>
+      <li><b>Account audit:</b> flags accounts nobody has used in 90+ days, accounts never signed in to, locked accounts and disabled accounts still in groups.</li>
+      <li><b>Safety:</b> a <code>-WhatIf</code> practice mode shows what would happen without changing anything. Bad rows are reported instead of crashing the script, and running the same file twice never creates duplicate accounts.</li>
+    </ul>
 
     <h2>In my own words</h2>
     <!-- EDIT: this is a draft. Change anything that doesn't sound like you, then remove the word "draft" from the class -->
     <div class="mine draft">
-      <h3>Why I'm doing this project</h3>
-      <p>Creating and removing user accounts is one of the most repeated tasks in IT. Doing it by hand is slow and easy to get wrong. Automating it with a script is a skill employers look for, and PowerShell is the standard tool for it on Windows.</p>
-      <h3>What I hope to learn</h3>
-      <p>PowerShell basics, how to read data from a CSV file, how to handle errors without the script crashing, and why logging every change matters for security.</p>
-      <h3>Progress notes</h3>
-      <p>I'll add notes and screenshots here as I finish each step of the plan.</p>
+      <h3>Why I built it</h3>
+      <p>Creating and removing user accounts is one of the most repeated tasks in IT. Doing it by hand is slow and easy to get wrong, and a forgotten account for someone who left is a real security risk. PowerShell is the standard tool for automating it on Windows.</p>
+      <h3>How I built it</h3>
+      <p>I put the shared code in a PowerShell module and wrote one short script for each job. Each script reads a CSV, checks every row, makes the change, and writes a log and an HTML report. A settings file decides which groups each department gets, so access is managed in one place. I wrote Pester tests for every rule, including ones that check Active Directory mode calls the right commands.</p>
+      <h3>The hardest part</h3>
+      <p>Making it safe to run for real. Names with accents and apostrophes like José Núñez and Aoife O'Brien had to become clean usernames, two people with the same name needed different usernames, and <code>-WhatIf</code> had to truly change nothing. I tested each of these.</p>
+      <h3>What I learned</h3>
+      <p>How the joiner and leaver process works, why accounts are disabled before they're deleted, how Active Directory groups and OUs control access, and why logging every change (but never a password) matters for security.</p>
     </div>
 
     <h2>Skills it shows</h2>
     <ul>
-      <li>PowerShell scripting</li>
-      <li>Automating repetitive IT work</li>
-      <li>Account management and the joiner/leaver process</li>
-      <li>Error handling and logging</li>
+      <li>PowerShell scripting, functions and modules</li>
+      <li>Active Directory account management: users, groups, OUs</li>
+      <li>The joiner and leaver process and least-privilege access</li>
+      <li>Error handling, logging and reporting</li>
+      <li>Safe automation with <code>-WhatIf</code> and <code>-Confirm</code></li>
+      <li>Automated testing with Pester</li>
     </ul>
 
     <h2>Links</h2>
-    <!-- EDIT: add the link to this project's code on GitHub -->
-    <div class="mine todo">
-      <p>Code on GitHub: add the link once the project is built</p>
-    </div>
+    <p>Code on GitHub: <a href="https://github.com/kerols14/powershell-user-automation">github.com/kerols14/powershell-user-automation</a></p>
 
     <p><a class="back" href="../projects.html">&larr; Back to all projects</a></p>
   </main>
