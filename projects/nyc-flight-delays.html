@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NYC Flight Delay Analysis | Kerols</title>
+  <meta name="claude:search" content="A project page from an IT portfolio website: NYC Flight Delay Analysis. It describes the project, the tools used and the skills it shows, with space for the author's own explanation. Dark navy design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Kerols</a>
+      <nav>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="wrap">
+      <a class="back" href="../index.html">&larr; All projects</a>
+      <h1>NYC Flight Delay Analysis</h1>
+      <p class="lead">Loaded 336,776 real flights into a database and used SQL to find where and why New York flights run late.</p>
+      <div class="tags"><span class="status done">Finished</span><span class="tag">SQL</span><span class="tag">SQLite</span><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">matplotlib</span></div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <h2>What it is</h2>
+    <p>I loaded every domestic flight that left JFK, LaGuardia and Newark in 2013 (336,776 flights) into a SQLite database with hourly weather, aircraft and airline tables. I then answered ten business questions with SQL, turned the results into charts with Python, and wrote a short report with recommendations for an airline or airport operations team.</p>
+    <div class="facts">
+      <div class="fact"><b>336,776</b><span>flights analyzed</span></div>
+      <div class="fact"><b>75.5%</b><span>arrived on time</span></div>
+      <div class="fact"><b>25 min</b><span>average delay at 7 PM, against 1 min at 5 AM</span></div>
+      <div class="fact"><b>58%</b><span>of late arrivals come from flights after 3 PM</span></div>
+    </div>
+    <figure>
+      <img src="../images/flight-delays-by-hour.png" alt="Average departure delay by scheduled hour">
+      <figcaption>Delays build through the day: average departure delay by scheduled hour.</figcaption>
+    </figure>
+    <h2>What I found</h2>
+    <ul>
+      <li>Time of day matters most. Flights after 3 PM are 43% of the schedule but 58% of late arrivals.</li>
+      <li>Delays snowball: the same plane leaves 10.5 minutes late on its first trip of the day, 18 on its second and 24 on its third.</li>
+      <li>Rain or snow nearly doubles late departures (21% to 40%).</li>
+      <li>Airlines range from 81% on time (Delta, American, US Airways, Virgin America) down to 65 to 68% (AirTran, ExpressJet).</li>
+      <li>Aircraft age makes no difference to delays.</li>
+    </ul>
+
+    <h2>In my own words</h2>
+    <!-- EDIT: this is a draft. Change anything that doesn't sound like you, then remove the word "draft" from the class -->
+    <div class="mine draft">
+      <h3>Why I built it</h3>
+      <p>I wanted one project that used the whole Information Systems toolkit, from designing a database to making a business recommendation. Flight delays are something everyone has dealt with, and the data is public, so I could ask a real question: if you ran operations for an airline in New York, where should you focus to cut delays?</p>
+      <h3>How I built it</h3>
+      <p>First I designed a relational database in SQLite: one flights table linked to tables for airlines, airports, planes and hourly weather. A Python script loads the raw CSV files into it. Before analyzing anything, I ran data quality checks. Then I wrote SQL queries to answer ten questions (by airline, airport, month, hour, weather and more), used Python to turn the results into charts, and wrote a report with my findings and recommendations.</p>
+      <h3>The hardest part</h3>
+      <p>Data quality. About 2.5% of flights had no departure time, so I treated them as cancelled. About 50,000 flights didn't match the planes table, because two airlines report their aircraft numbers differently. Instead of quietly dropping 15% of the data, I left those flights out only of the one analysis that needed aircraft details, and wrote that down in the report.</p>
+      <h3>What I learned</h3>
+      <p>I learned how to design tables with primary and foreign keys, and how to use joins, CTEs and a window function to answer questions that a simple GROUP BY can't. The window function is how I showed that delays snowball: the same plane gets later with every trip of the day. I also learned to test assumptions. I expected older planes to be late more often, and the data said no.</p>
+    </div>
+
+    <h2>Skills it shows</h2>
+    <ul>
+      <li>Relational database design (one fact table, four dimension tables)</li>
+      <li>SQL: joins, GROUP BY, CASE, CTEs, a window function</li>
+      <li>Data quality checks before analysis</li>
+      <li>Charts in Python</li>
+      <li>Turning numbers into business recommendations</li>
+    </ul>
+
+    <h2>Links</h2>
+    <p>Code on GitHub: <a href="https://github.com/kerols14/nyc-flight-delays">github.com/kerols14/nyc-flight-delays</a></p>
+
+    <p><a class="back" href="../index.html">&larr; Back to all projects</a></p>
+  </main>
+  <footer>
+    <div class="wrap">Kerols · Information Systems graduate</div>
+  </footer>
+</body>
+</html>

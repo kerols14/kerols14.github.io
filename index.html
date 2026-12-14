@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kerols | IT portfolio</title>
+  <meta name="claude:search" content="A personal portfolio website for an Information Systems graduate. The home page lists IT projects as clickable titles, each opening its own page with a description, results and a space for the author's own explanation. Dark navy design with a colored stripe; also called a resume site or project showcase.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html">Kerols</a>
+      <nav>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Kerols</h1>
+      <!-- EDIT: change this sentence to describe yourself -->
+      <p>Information Systems graduate. I build practical IT projects with databases, data analysis, networks and automation.</p>
+      <div class="tags"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">C#</span><span class="tag">PowerShell</span><span class="tag">Networking</span><span class="tag">Windows Server</span></div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section id="projects">
+      <h2>Projects</h2>
+      <p>Click a project to read what it is, how I built it and what I learned.</p>
+      <ul class="projects">
+        <li class="project">
+          <a href="projects/nyc-flight-delays.html">
+            <span class="title">NYC Flight Delay Analysis</span>
+            <span class="summary">Loaded 336,776 real flights into a database and used SQL to find where and why New York flights run late.</span>
+            <span class="tags"><span class="status done">Finished</span><span class="tag">SQL</span><span class="tag">SQLite</span><span class="tag">Python</span><span class="tag">pandas</span></span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+        <li class="project">
+          <a href="projects/northside-tracker.html">
+            <span class="title">Northside Beans Inventory and Order Tracker</span>
+            <span class="summary">A small business web app for a made-up coffee shop: orders, stock levels, deliveries and reorder alerts.</span>
+            <span class="tags"><span class="status done">Finished</span><span class="tag">C#</span><span class="tag">ASP.NET Core Razor Pages</span><span class="tag">SQL</span><span class="tag">SQLite</span></span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+        <li class="project">
+          <a href="projects/home-network.html">
+            <span class="title">Home Network Setup and Documentation</span>
+            <span class="summary">Map, secure and document a real home network the way an IT team would document an office.</span>
+            <span class="tags"><span class="status planned">Coming soon</span><span class="tag">Networking</span><span class="tag">Wi-Fi security</span><span class="tag">IP addressing</span><span class="tag">Documentation</span></span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+        <li class="project">
+          <a href="projects/help-desk-tickets.html">
+            <span class="title">Help Desk Ticket System</span>
+            <span class="summary">A simple system to log IT support requests, assign them, track their status and report on response times.</span>
+            <span class="tags"><span class="status planned">Coming soon</span><span class="tag">SQL</span><span class="tag">Database design</span><span class="tag">Web app</span><span class="tag">IT support process</span></span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+        <li class="project">
+          <a href="projects/powershell-user-accounts.html">
+            <span class="title">PowerShell User Account Automation</span>
+            <span class="summary">A script that creates, updates and disables user accounts from a spreadsheet, so onboarding takes seconds instead of clicks.</span>
+            <span class="tags"><span class="status planned">Coming soon</span><span class="tag">PowerShell</span><span class="tag">Windows</span><span class="tag">CSV</span><span class="tag">Scripting</span></span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+        <li class="project">
+          <a href="projects/active-directory-lab.html">
+            <span class="title">Active Directory Home Lab</span>
+            <span class="summary">A practice company network on my own computer: a Windows Server domain with users, groups and security policies.</span>
+            <span class="tags"><span class="status planned">Coming soon</span><span class="tag">Windows Server</span><span class="tag">Active Directory</span><span class="tag">Group Policy</span><span class="tag">VirtualBox</span></span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="about">
+      <h2>About me</h2>
+      <!-- EDIT: this is a draft. Change anything that doesn't sound like you, then remove the word "draft" from the class -->
+      <div class="mine draft">
+        <p>I'm an Information Systems graduate who likes the practical side of technology: making data useful, building tools that help a business run, and keeping systems working for the people who use them. I'm looking for an entry-level role in IT support, data analysis or systems administration, and this site shows the projects I'm building to grow those skills.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <!-- EDIT: put your real links here -->
+      <div class="mine todo">
+        <p>Email: your email address<br>
+        LinkedIn: your LinkedIn link<br>
+        GitHub: <a href="https://github.com/kerols14">github.com/kerols14</a><br>
+        Resume: a link to your resume PDF</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">Kerols · Information Systems graduate</div>
+  </footer>
+</body>
+</html>

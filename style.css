@@ -1,0 +1,106 @@
+/* ============================================================
+   Portfolio styles. Change the colors here and every page updates.
+   ============================================================ */
+:root {
+  --bg: #0b1433;        /* page background (navy) */
+  --panel: #131f4a;     /* cards and boxes */
+  --line: #26346b;      /* borders */
+  --ink: #eef1fb;       /* main text */
+  --muted: #a9b3d6;     /* secondary text */
+  --blue: #3b4fd8;
+  --teal: #4fc1c6;
+  --yellow: #f7e463;    /* accent */
+  --red: #e8452c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 "Red Hat Text", system-ui, sans-serif;
+  overflow-x: clip;
+}
+h1, h2, h3 { font-family: "Red Hat Display", system-ui, sans-serif; line-height: 1.1; margin: 0 0 .5em; }
+h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; }
+h2 { font-size: clamp(24px, 3.4vw, 32px); font-weight: 800; margin-top: 1.6em; }
+h3 { font-size: 20px; font-weight: 700; }
+p { max-width: 68ch; }
+a { color: var(--teal); }
+a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+img { max-width: 100%; height: auto; display: block; border-radius: 10px; }
+code { overflow-wrap: anywhere; }
+
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* ---------- top bar ---------- */
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; }
+.brand { font: 800 20px "Red Hat Display", sans-serif; color: var(--ink); text-decoration: none; }
+.top nav { display: flex; gap: 20px; flex-wrap: wrap; }
+.top nav a { color: var(--muted); text-decoration: none; padding: 10px 0; }
+.top nav a:hover { color: var(--ink); }
+
+/* ---------- home page hero ---------- */
+.hero { padding: 72px 0 56px; background:
+  linear-gradient(90deg, var(--blue) 0 25%, var(--teal) 25% 50%, var(--yellow) 50% 75%, var(--red) 75%) bottom / 100% 6px no-repeat; }
+.hero p { font-size: 20px; color: var(--muted); }
+.hero .tags { margin-top: 20px; }
+
+/* ---------- project list on the home page ---------- */
+.projects { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.project a {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 20px; align-items: center;
+  padding: 22px 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  color: var(--ink); text-decoration: none; transition: border-color .15s, transform .15s;
+}
+.project a:hover { border-color: var(--teal); transform: translateY(-2px); }
+.project .title { font: 800 clamp(21px, 2.6vw, 26px)/1.2 "Red Hat Display", sans-serif; }
+.project .summary { grid-column: 1; color: var(--muted); }
+.project .arrow { grid-row: 1 / span 3; grid-column: 2; font-size: 28px; color: var(--teal); }
+.project .tags { grid-column: 1; }
+
+/* ---------- small labels ---------- */
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { font-size: 14px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.status { font-size: 14px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+.status.done { background: var(--teal); color: #08202a; }
+.status.planned { background: var(--yellow); color: #2a2400; }
+
+/* ---------- project pages ---------- */
+.page-head { padding: 48px 0 32px; border-bottom: 1px solid var(--line); }
+.back { display: inline-block; margin-bottom: 20px; text-decoration: none; padding: 8px 0; }
+.lead { font-size: 20px; color: var(--muted); }
+main { padding-bottom: 64px; }
+
+/* The dashed box is where YOU write. Delete the class "todo" once you have written it. */
+.mine { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 24px; margin: 16px 0; }
+.mine.todo { border: 2px dashed var(--yellow); }
+.mine.todo::before { content: "Write this part in your own words"; display: block; font-weight: 700; color: var(--yellow); margin-bottom: 8px; }
+.mine h3 { margin-top: 1em; }
+.mine h3:first-child { margin-top: 0; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 16px 0; }
+.fact { background: var(--panel); border-radius: 12px; padding: 16px 18px; }
+.fact b { display: block; font: 800 34px/1.1 "Red Hat Display", sans-serif; color: var(--yellow); }
+.fact span { color: var(--muted); font-size: 15px; }
+
+ol.steps { padding-left: 1.3em; }
+ol.steps li { margin: 8px 0; max-width: 68ch; }
+ol.steps li::marker { color: var(--teal); font-weight: 700; }
+
+figure { margin: 20px 0; }
+figcaption { color: var(--muted); font-size: 15px; margin-top: 8px; }
+
+footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 15px; }
+
+@media (prefers-reduced-motion: reduce) { .project a { transition: none; } .project a:hover { transform: none; } }
+@media (max-width: 600px) {
+  .project a { grid-template-columns: minmax(0, 1fr); }
+  .project .arrow { display: none; }
+}
+
+/* Draft text Claude wrote for you. Remove the class "draft" once it sounds like you. */
+.mine.draft { border-left: 4px solid var(--teal); }
+.mine.draft::before { content: "Draft: change anything that doesn't sound like you"; display: block; font-size: 14px; font-weight: 700; color: var(--teal); margin-bottom: 8px; }
