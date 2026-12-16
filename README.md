@@ -42,3 +42,5 @@ This repository is published with GitHub Pages at https://kerols14.github.io. An
 2. Upload everything in this folder (keep the `projects`, `images` folders and `style.css` next to `index.html`).
 3. In the repository, go to Settings, then Pages, and set the source to the `main` branch, root folder.
 4. After a minute your site is live at `https://yourusername.github.io`.
+
+**Topics:** portfolio · IT support · HTML · CSS
