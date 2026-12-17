@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homelab in a Box | Kerols Boutrous</title>
+  <meta name="claude:search" content="A project page from an IT portfolio website: Homelab in a Box, a finished project. It describes the project, a screenshot, what it does and the skills it shows. Dark navy design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Kerols Boutrous</a>
+      <nav>
+        <div class="dropdown">
+          <a class="drop-btn" href="../projects.html" aria-haspopup="true" aria-expanded="false">Projects <span aria-hidden="true">&#9662;</span></a>
+          <ul class="drop-menu">
+            <li><a href="../projects.html">All projects</a></li>
+            <li><a href="../projects/nyc-flight-delays.html">NYC Flight Delay Analysis</a></li>
+            <li><a href="../projects/northside-tracker.html">Northside Beans Inventory and Order Tracker</a></li>
+            <li><a href="../projects/help-desk-tickets.html">Help Desk Ticket System</a></li>
+            <li><a href="../projects/ai-help-desk-agent.html">AI Help Desk Agent</a></li>
+            <li><a href="../projects/soc-lite-monitor.html">SOC Lite Monitor</a></li>
+            <li><a href="../projects/homelab-in-a-box.html">Homelab in a Box</a></li>
+            <li><a href="../projects/home-network.html">Home Network Setup and Documentation</a></li>
+            <li><a href="../projects/powershell-user-accounts.html">PowerShell User Account Automation</a></li>
+            <li><a href="../projects/active-directory-lab.html">Active Directory Home Lab</a></li>
+          </ul>
+        </div>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="wrap">
+      <a class="back" href="../projects.html">&larr; All projects</a>
+      <h1>Homelab in a Box</h1>
+      <p class="lead">A small-office IT setup for a dental practice, in 12 Docker containers that start with one command: one directory account for everything, shared folders by group, monitoring, email alerts and backups that are tested before they count.</p>
+      <div class="tags"><span class="status done">Finished</span><span class="tag">Docker</span><span class="tag">LDAP</span><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Python</span><span class="tag">Backups</span></div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <h2>What it is</h2>
+    <p>This is the server side of the made-up Riverbend Dental Group. People and groups live in a directory (LDAP), like a lightweight Active Directory. Staff sign in to the file server and to monitoring with the same account, and their groups decide which shared folders they can open.</p>
+    <p>Everything is configuration as code: the people, groups, shared folders, alert rules and dashboard are text files, and a GitHub Actions workflow starts the whole setup and tests it end to end on every change.</p>
+    <figure>
+      <img src="../images/homelab-in-a-box.jpg" alt="Homelab in a Box: a small-office IT setup in 12 containers, started with one command">
+      <figcaption>The start page shows every service, whether it's up, and how fast it's answering.</figcaption>
+    </figure>
+    <div class="facts">
+      <div class="fact"><b>12</b><span>containers, one command</span></div>
+      <div class="fact"><b>7</b><span>alert rules with the fix in each alert</span></div>
+      <div class="fact"><b>32</b><span>end-to-end checks passed</span></div>
+      <div class="fact"><b>90 s</b><span>from outage to alert email</span></div>
+    </div>
+
+    <h2>What it does</h2>
+    <ul>
+      <li><b>Directory:</b> users and groups in LLDAP. Add someone to a group and they get its folders at their next sign-in; remove them and access is gone.</li>
+      <li><b>File server:</b> SFTPGo with shared folders by group, over the web, SFTP or as a network drive. A small Python auth bridge I wrote checks each password against the directory.</li>
+      <li><b>Monitoring:</b> Prometheus and Grafana, with Grafana roles coming from directory groups.</li>
+      <li><b>Alerts:</b> email the IT team when a service goes down, someone starts guessing passwords, disk or memory runs low, or backups stop. Each alert says how to fix it.</li>
+      <li><b>Backups that prove they work:</b> every nightly backup is test-restored before it counts, and one command puts files back.</li>
+      <li><b>Admin tool:</b> a command line tool for onboarding, offboarding, password resets and access reviews.</li>
+    </ul>
+
+    <h2>How it's tested</h2>
+    <p>A smoke test checks that every service is up, each person can and can't open the right folders, wrong passwords are refused, a new starter can sign in and a leaver can't, and a backup passes its test restore. On my last run from a fresh start, all 32 checks passed, and in the outage drill the alert email arrived 90 seconds after I stopped the file server. The alert rules have their own unit tests, so I know they fire when they should.</p>
+
+    <h2>In my own words</h2>
+    <!-- EDIT: this is a draft. Change anything that doesn't sound like you, then remove the word "draft" from the class -->
+    <div class="mine draft">
+      <h3>Why I built it</h3>
+      <p>Most small offices need the same few things: accounts, shared folders, someone being told when something breaks, and backups. I wanted to build all of it myself and see how the pieces connect, the way a sysadmin at a small business would.</p>
+      <h3>How I built it</h3>
+      <p>I put each service in its own Docker container and connected them with Docker Compose. The people and groups are loaded from text files at every start. I wrote the auth bridge, the backup job and the admin tool in Python, and wrote the alert rules and dashboard as configuration files.</p>
+      <h3>The hardest part</h3>
+      <p>One account for everything. The file server can't read the directory by itself, so I wrote a bridge that looks the person up with a read-only service account, checks the password by signing in as them, and turns their groups into folders and permissions.</p>
+      <h3>What I learned</h3>
+      <p>Identity and access management, monitoring that stays quiet until it matters, why a backup only counts once you've restored it, and how to treat infrastructure as code that can be tested.</p>
+    </div>
+
+    <h2>Skills it shows</h2>
+    <ul>
+      <li>Identity and access: LDAP directory, groups, joiners and leavers, access reviews</li>
+      <li>Docker and Docker Compose</li>
+      <li>Monitoring and alerting with Prometheus, Grafana and Alertmanager</li>
+      <li>Backup and recovery with tested restores</li>
+      <li>Python scripting for everyday IT jobs</li>
+      <li>Infrastructure as code, tested end to end in GitHub Actions</li>
+    </ul>
+
+    <h2>Links</h2>
+    <p>Code on GitHub: <a href="https://github.com/kerols14/homelab-in-a-box">github.com/kerols14/homelab-in-a-box</a></p>
+    <p>Part of a three-project set for the same made-up dental office: <a href="ai-help-desk-agent.html">AI Help Desk Agent</a>, <a href="soc-lite-monitor.html">SOC Lite Monitor</a>.</p>
+
+    <p><a class="back" href="../projects.html">&larr; Back to all projects</a></p>
+  </main>
+
+  <footer>
+    <div class="wrap">Kerols Boutrous · Information Systems graduate</div>
+  </footer>
+  <script src="../menu.js"></script>
+</body>
+</html>

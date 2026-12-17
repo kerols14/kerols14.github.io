@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Help Desk Agent | Kerols Boutrous</title>
+  <meta name="claude:search" content="A project page from an IT portfolio website: AI Help Desk Agent, a finished project. It describes the project, a screenshot, what it does and the skills it shows. Dark navy design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Kerols Boutrous</a>
+      <nav>
+        <div class="dropdown">
+          <a class="drop-btn" href="../projects.html" aria-haspopup="true" aria-expanded="false">Projects <span aria-hidden="true">&#9662;</span></a>
+          <ul class="drop-menu">
+            <li><a href="../projects.html">All projects</a></li>
+            <li><a href="../projects/nyc-flight-delays.html">NYC Flight Delay Analysis</a></li>
+            <li><a href="../projects/northside-tracker.html">Northside Beans Inventory and Order Tracker</a></li>
+            <li><a href="../projects/help-desk-tickets.html">Help Desk Ticket System</a></li>
+            <li><a href="../projects/ai-help-desk-agent.html">AI Help Desk Agent</a></li>
+            <li><a href="../projects/soc-lite-monitor.html">SOC Lite Monitor</a></li>
+            <li><a href="../projects/homelab-in-a-box.html">Homelab in a Box</a></li>
+            <li><a href="../projects/home-network.html">Home Network Setup and Documentation</a></li>
+            <li><a href="../projects/powershell-user-accounts.html">PowerShell User Account Automation</a></li>
+            <li><a href="../projects/active-directory-lab.html">Active Directory Home Lab</a></li>
+          </ul>
+        </div>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="wrap">
+      <a class="back" href="../projects.html">&larr; All projects</a>
+      <h1>AI Help Desk Agent</h1>
+      <p class="lead">An IT support chat for a small dental office. It works out what the problem is and how urgent it is, walks the person through the right fix, and opens a ticket in my Help Desk Ticket System if that doesn't work.</p>
+      <div class="tags"><span class="status done">Finished</span><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Claude API</span><span class="tag">SQLite</span><span class="tag">ITIL triage</span></div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <h2>What it is</h2>
+    <p>Employees of a made-up dental office, Riverbend Dental Group, describe an IT problem in everyday words. The agent sorts it into a help desk category, sets a priority using the ITIL impact and urgency matrix, and searches 14 knowledge base articles for the section that fits. If the fix doesn't work, it opens a ticket in the same database my Help Desk Ticket System uses, with what was already tried and a suggested technician.</p>
+    <p>It can run with Claude, Anthropic's AI model, using tool use, or fully offline with a rules engine that uses the same six tools. Offline is the default, so it runs with no API key, no internet and no cost.</p>
+    <figure>
+      <img src="../images/ai-help-desk-agent.jpg" alt="AI Help Desk Agent: an IT support chat that fixes problems or opens a triaged ticket">
+      <figcaption>The support chat: self-help first, then a ticket with a priority, deadlines and a suggested technician.</figcaption>
+    </figure>
+    <div class="facts">
+      <div class="fact"><b>14</b><span>self-help articles</span></div>
+      <div class="fact"><b>6</b><span>tools the agent can use</span></div>
+      <div class="fact"><b>160</b><span>test messages to measure triage</span></div>
+      <div class="fact"><b>93%</b><span>correct priority on unseen messages</span></div>
+    </div>
+
+    <h2>What it does</h2>
+    <ul>
+      <li><b>Self-help first:</b> finds the right section of an article and asks "Did that fix it?" before opening a ticket.</li>
+      <li><b>Triage:</b> category plus an ITIL impact &times; urgency priority, with the reasons written down so a technician can check them.</li>
+      <li><b>Knows when not to troubleshoot:</b> outages that stop patient care, security incidents and requests that need a person go straight to a ticket.</li>
+      <li><b>Security first aid:</b> "I clicked a link and typed my password" gets "disconnect from the network, leave the PC on" first, and goes to the tier 2 technician.</li>
+      <li><b>Ticket follow-up:</b> answers "what's the status of ticket 251?" and adds new details to an existing ticket as notes.</li>
+      <li><b>Triage queue and console:</b> a technician approves the suggested assignment in one click, and a console shows which articles actually solve problems and every chat with each step the agent took.</li>
+    </ul>
+
+    <h2>How I measured it</h2>
+    <p>I wrote 160 help desk messages with the category and priority a technician would pick, and kept 30 of them aside that I never used while writing the rules. On those 30 unseen messages the triage engine got 93% of categories and 93% of priorities right, and every priority miss was only one level off. The same test can score Claude on the same messages so the two can be compared fairly.</p>
+
+    <h2>In my own words</h2>
+    <!-- EDIT: this is a draft. Change anything that doesn't sound like you, then remove the word "draft" from the class -->
+    <div class="mine draft">
+      <h3>Why I built it</h3>
+      <p>AI is changing how IT support works, and I wanted to show I can use it in a real help desk process instead of just talking about it. It builds on my Help Desk Ticket System, so the two projects work together.</p>
+      <h3>How I built it</h3>
+      <p>I started with the six tools the agent is allowed to use: search the knowledge base, create a ticket, check a ticket's status, list someone's tickets, add a note and mark a problem solved. Then I wrote the offline rules engine and the Claude tool-use loop on top of the same tools, so either one can answer, and the app falls back to offline if the API can't be reached.</p>
+      <h3>The hardest part</h3>
+      <p>Getting priority right. Messages like "nobody can print" and "my printer is jammed" use the same words but mean very different urgency, so I had to teach the rules about scope and keep a set of test messages I never tuned on to be honest about accuracy.</p>
+      <h3>What I learned</h3>
+      <p>How to build an AI agent that can only act through safe, logged tools, how to measure a classifier instead of guessing, and why a good knowledge base matters as much as the technology.</p>
+    </div>
+
+    <h2>Skills it shows</h2>
+    <ul>
+      <li>IT help desk process: triage, SLAs, routing, tier 1 and tier 2</li>
+      <li>Building an AI agent with tool use on the Claude API</li>
+      <li>Measuring accuracy with a held-out test set</li>
+      <li>Python, Flask and SQL</li>
+      <li>Security awareness: phishing response, privacy decisions</li>
+      <li>Automated tests run on Windows and Linux in GitHub Actions</li>
+    </ul>
+
+    <h2>Links</h2>
+    <p>Code on GitHub: <a href="https://github.com/kerols14/ai-help-desk-agent">github.com/kerols14/ai-help-desk-agent</a></p>
+    <p>Part of a three-project set for the same made-up dental office: <a href="soc-lite-monitor.html">SOC Lite Monitor</a>, <a href="homelab-in-a-box.html">Homelab in a Box</a>.</p>
+
+    <p><a class="back" href="../projects.html">&larr; Back to all projects</a></p>
+  </main>
+
+  <footer>
+    <div class="wrap">Kerols Boutrous · Information Systems graduate</div>
+  </footer>
+  <script src="../menu.js"></script>
+</body>
+</html>

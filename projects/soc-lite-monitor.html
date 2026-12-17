@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOC Lite Monitor | Kerols Boutrous</title>
+  <meta name="claude:search" content="A project page from an IT portfolio website: SOC Lite Monitor, a finished project. It describes the project, a screenshot, what it does and the skills it shows. Dark navy design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Kerols Boutrous</a>
+      <nav>
+        <div class="dropdown">
+          <a class="drop-btn" href="../projects.html" aria-haspopup="true" aria-expanded="false">Projects <span aria-hidden="true">&#9662;</span></a>
+          <ul class="drop-menu">
+            <li><a href="../projects.html">All projects</a></li>
+            <li><a href="../projects/nyc-flight-delays.html">NYC Flight Delay Analysis</a></li>
+            <li><a href="../projects/northside-tracker.html">Northside Beans Inventory and Order Tracker</a></li>
+            <li><a href="../projects/help-desk-tickets.html">Help Desk Ticket System</a></li>
+            <li><a href="../projects/ai-help-desk-agent.html">AI Help Desk Agent</a></li>
+            <li><a href="../projects/soc-lite-monitor.html">SOC Lite Monitor</a></li>
+            <li><a href="../projects/homelab-in-a-box.html">Homelab in a Box</a></li>
+            <li><a href="../projects/home-network.html">Home Network Setup and Documentation</a></li>
+            <li><a href="../projects/powershell-user-accounts.html">PowerShell User Account Automation</a></li>
+            <li><a href="../projects/active-directory-lab.html">Active Directory Home Lab</a></li>
+          </ul>
+        </div>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="wrap">
+      <a class="back" href="../projects.html">&larr; All projects</a>
+      <h1>SOC Lite Monitor</h1>
+      <p class="lead">A small security operations center (SOC) for a 30-person dental practice. It reads a day of firewall, Windows sign-in and VPN logs, runs 9 detection rules on every event, and shows the attacks on a live dashboard.</p>
+      <div class="tags"><span class="status done">Finished</span><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLite</span><span class="tag">MITRE ATT&amp;CK</span><span class="tag">Log analysis</span></div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <h2>What it is</h2>
+    <p>I built the security monitoring for the same made-up practice, Riverbend Dental Group. A replay clock feeds a day of logs into the detection engine at up to 900 times real speed, so the dashboard behaves like a real SOC screen: events stream in and alerts fire as the attacks happen.</p>
+    <p>Hidden in about 8,700 lines of normal activity are eight attacks: a port scan, password guessing, password spraying, impossible travel, an off-hours sign-in, malware checking in with its server, a brute force that worked, and stolen data being uploaded.</p>
+    <figure>
+      <img src="../images/soc-lite-monitor.jpg" alt="SOC Lite Monitor dashboard: 9 detection rules on live firewall, Windows and VPN logs">
+      <figcaption>The live dashboard: a world map of attack traffic, the alert queue and events as they arrive.</figcaption>
+    </figure>
+    <div class="facts">
+      <div class="fact"><b>9</b><span>detection rules</span></div>
+      <div class="fact"><b>8,700</b><span>log lines in the sample day</span></div>
+      <div class="fact"><b>8 of 8</b><span>hidden attacks found, no false alarms</span></div>
+      <div class="fact"><b>200</b><span>unseen test days</span></div>
+    </div>
+
+    <h2>What it does</h2>
+    <ul>
+      <li><b>Reads three kinds of logs:</b> firewall, Windows Security events (4624, 4625, 4740) and VPN sign-ins. Damaged lines are skipped and reported.</li>
+      <li><b>Detects attacks:</b> 9 rules with sliding time windows, each mapped to a MITRE ATT&amp;CK technique.</li>
+      <li><b>Supports the analyst:</b> each alert has a plain-English summary, the original log lines as evidence, threat intel and a step-by-step response playbook.</li>
+      <li><b>Groups alerts into incidents:</b> related alerts become one incident with its attack path, the addresses to block and a print-ready report.</li>
+      <li><b>Tracks the investigation:</b> case notes and a verdict (real attack, false alarm or expected activity). An alert can't be closed without a verdict.</li>
+      <li><b>ATT&amp;CK coverage map:</b> shows the 5 of 14 tactics these logs can cover, and which log source would close each gap.</li>
+    </ul>
+
+    <h2>How well the rules work</h2>
+    <p>I tested the rules on 200 generated days they were never tuned on, with different attackers, times and sizes plus near misses like someone mistyping a new password. They caught 2,046 of 2,046 attacks with no false alarms. Because those attacks come from my own generator, I also wrote quieter evasion tests built to stay under the thresholds. They showed that slow password guessing slipped past, so I wrote a new rule (SOC-009) to catch it. Four other gaps are written up with what would close them.</p>
+
+    <h2>In my own words</h2>
+    <!-- EDIT: this is a draft. Change anything that doesn't sound like you, then remove the word "draft" from the class -->
+    <div class="mine draft">
+      <h3>Why I built it</h3>
+      <p>Security is one of the fastest-growing areas of IT, and SOC analyst is a common entry-level role. I wanted to understand how alerts are actually made from raw logs, not just how to read them in a tool.</p>
+      <h3>How I built it</h3>
+      <p>I wrote a log generator for a realistic day at the practice, parsers for the three log formats, and a detection engine in Python that runs each rule on every event as it arrives. The alerts, incidents and case notes are stored in SQLite, and the dashboard is a Flask web app.</p>
+      <h3>The hardest part</h3>
+      <p>Making the rules quiet. Office staff mistype passwords every day, so each threshold had to be high enough to ignore normal mistakes but low enough to catch a real attack. The tests check both sides of each line.</p>
+      <h3>What I learned</h3>
+      <p>Detection engineering, how MITRE ATT&amp;CK is used to describe attacks, how an analyst investigates an alert, and that knowing what you can't see matters as much as what you can.</p>
+    </div>
+
+    <h2>Skills it shows</h2>
+    <ul>
+      <li>Log analysis: firewall, Windows Security events and VPN logs</li>
+      <li>Writing detection rules with thresholds and time windows</li>
+      <li>MITRE ATT&amp;CK mapping and coverage gap analysis</li>
+      <li>Incident response playbooks and investigation workflow</li>
+      <li>Python, Flask and SQL</li>
+      <li>Honest testing, including evasion tests that found real blind spots</li>
+    </ul>
+
+    <h2>Links</h2>
+    <p>Code on GitHub: <a href="https://github.com/kerols14/soc-lite-monitor">github.com/kerols14/soc-lite-monitor</a></p>
+    <p>Part of a three-project set for the same made-up dental office: <a href="ai-help-desk-agent.html">AI Help Desk Agent</a>, <a href="homelab-in-a-box.html">Homelab in a Box</a>.</p>
+
+    <p><a class="back" href="../projects.html">&larr; Back to all projects</a></p>
+  </main>
+
+  <footer>
+    <div class="wrap">Kerols Boutrous · Information Systems graduate</div>
+  </footer>
+  <script src="../menu.js"></script>
+</body>
+</html>
